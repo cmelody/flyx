@@ -82,6 +82,7 @@ curl -L https://github.com/kure29/flyx/releases/latest/download/panel_install.sh
 
 选择 `1. 安装面板`，安装完成后访问 `http://<服务器IP>:6366`：
 - 默认账号：`admin_user` / `admin_user`（首次登录会引导修改用户名与密码）
+- 自 3.11.1 起，安装末尾可为自己的域名配置 HTTPS，使用 Caddy 自动申请和续期证书，或提供自有证书。已有面板可通过脚本的 `5. 配置 / 管理 HTTPS` 开启。[安装指南](https://kure29.github.io/flyx/guide/install)
 - 后续可在面板 **设置 → 系统与升级** 中检查更新并一键升级
 
 ### 2. 接入服务器（Node Agent）
@@ -111,7 +112,29 @@ curl -L https://github.com/kure29/flyx/releases/latest/download/panel_install.sh
 
 ---
 
+## 🤝 基础设施支持
+
+<table>
+  <tr>
+    <td align="center" valign="middle" width="280">
+      <a href="https://www.vultr.com/">
+        <img src="https://upload.wikimedia.org/wikipedia/en/b/b6/Vultr_Logo_2026.svg" alt="Vultr" width="175" />
+      </a>
+    </td>
+    <td align="center" valign="middle" width="280">
+      <a href="https://ciallonet.works/aff.php?aff=215">
+        <img src="https://ciallonet.works/templates/lagom2/assets/img/logo/logo_small.878582245.png" alt="Ciallo Network" width="140" />
+      </a>
+    </td>
+  </tr>
+</table>
+
+- 感谢 [Vultr](https://www.vultr.com/) 通过其 Open Source Credits Program 为 FLYX 的开源开发与维护提供云基础设施额度支持。
+- 感谢 [Ciallo Network](https://ciallonet.works/aff.php?aff=215) 为 FLYX 赞助服务器资源支持。
+
 ## ⭐ 支持项目（USDT）
+
+感谢 [@AEFSX](https://github.com/AEFSX) 为 FLYX 赞助一台服务器。
 
 如果 FLYX 对你有帮助，欢迎点一颗 ⭐ Star 或请作者喝杯咖啡：
 

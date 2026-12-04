@@ -82,6 +82,7 @@ curl -L https://github.com/kure29/flyx/releases/latest/download/panel_install.sh
 
 Select `1. Install Panel`, then visit `http://<SERVER_IP>:6366`:
 - Default credentials: `admin_user` / `admin_user` (you will be prompted to change them on first sign-in)
+- As of 3.11.1, the installer can set up HTTPS for your domain with automatic certificate issuance and renewal through Caddy or a certificate you provide. Existing panels can use the installer's HTTPS management menu. [Installation guide](https://kure29.github.io/flyx/guide/install)
 - Future upgrades can be triggered directly from **Settings → System & Upgrade**
 
 ### 2. Connect Servers (Node Agent)
@@ -101,7 +102,29 @@ No installation needed — open the **[FLYX Live Demo](https://kure29.github.io/
 
 ---
 
+## 🤝 Infrastructure Support
+
+<table>
+  <tr>
+    <td align="center" valign="middle" width="280">
+      <a href="https://www.vultr.com/">
+        <img src="https://upload.wikimedia.org/wikipedia/en/b/b6/Vultr_Logo_2026.svg" alt="Vultr" width="175" />
+      </a>
+    </td>
+    <td align="center" valign="middle" width="280">
+      <a href="https://ciallonet.works/aff.php?aff=215">
+        <img src="https://ciallonet.works/templates/lagom2/assets/img/logo/logo_small.878582245.png" alt="Ciallo Network" width="140" />
+      </a>
+    </td>
+  </tr>
+</table>
+
+- Thanks to [Vultr](https://www.vultr.com/) for providing cloud infrastructure credits through its Open Source Credits Program to support the open-source development and maintenance of FLYX.
+- Thanks to [Ciallo Network](https://ciallonet.works/aff.php?aff=215) for sponsoring a server for FLYX.
+
 ## ⭐ Support the Project (USDT)
+
+Thank you to [@AEFSX](https://github.com/AEFSX) for donating a server to FLYX.
 
 | Network | Address |
 | --- | --- |
