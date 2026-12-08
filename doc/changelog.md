@@ -4,6 +4,26 @@
 
 完整的提交记录见 [GitHub Releases](https://github.com/kure29/flyx/releases)。
 
+## 3.12.1
+
+2026-12-07
+
+- **Mihomo 订阅放行 VLESS XHTTP 与 Snell v1–v6**：Clash / Mihomo 订阅（`format=clash`）现在完整输出自建与导入的 **VLESS + XHTTP**（`network: xhttp`、`xhttp-opts`）以及 **Snell v1–v6**（含 v6 `mode: unshaped` 与 Snell + ShadowTLS 的 `obfs-opts`）；Stash（含模板）与 Shadowrocket 继续过滤 Mihomo 专用项以保持兼容（[#39](https://github.com/kure29/flyx/issues/39)、[#43](https://github.com/kure29/flyx/pull/43)）。见 [订阅与分享](./guide/subscription.md) 与 [内核与协议](./guide/kernels.md#客户端和出站)。
+- **新建入站按服务器端口范围自动分配端口**：新建或编辑入站留空端口随机分配时，后端改为从所选服务器配置的「可用端口」范围内挑选未占用端口（支持逗号分隔的单端口与区间，优先分配 `≥1024` 端口），不再固定在 `20000-59999` 随机；前端端口输入框同步展示当前服务器的端口范围，并在手动填写范围外端口时给出非阻塞提醒（[#40](https://github.com/kure29/flyx/pull/40)）。
+- **节点 Agent（GOST）稳定性与兼容性修复**：修复 `mtls` / `mtcp` / `mws`(`mwss`) 多路复用 Dialer 的域名会话 key 不一致与并发重连竞争问题（避免建连后 0 字节立即断开报 `unrecognized connection`）；在 Go 1.25 下默认禁用 TCP listener 的 MPTCP 监听（与上游 GOST 3.3.3 一致）；将 `listener/tls` 的 `silentTLSListener` 改为异步握手并输出 Debug 握手日志，避免慢连接或非 TLS 探测阻塞其他客户端接入（[#41](https://github.com/kure29/flyx/pull/41)）。
+- **升级**：升级面板即可使用按服务器端口范围自动分配入站端口以及 Mihomo 订阅的 VLESS XHTTP / Snell v1–v6 输出；**如需获得节点侧 GOST 多路复用重连、默认禁用 MPTCP 与异步 TLS 握手修复，请同步升级节点 Agent**（未升级的旧版 Agent 仍可正常运行）。
+
+## 3.12.0
+
+2026-12-05
+
+- **隧道多入口 DNS 自动切换**：多入口隧道支持配置 Cloudflare 专用入口域名与 API Token，面板持续探测各入口的 IPv4 TCP 端口，当前入口连续两次失败且备用入口连续两次成功时自动更新 A 记录；共享同端口的中转订阅刷新后自动使用该入口域名（[#29](https://github.com/kure29/flyx/pull/29)）。见 [隧道与转发规则](./guide/forward.md#入口自动切换)。
+- **链式代理中转节点组自动测速**：编辑订阅的「链式代理」新增「中转节点自动测速」开关，开启后「中转节点」策略组自动输出为 `url-test` / `urltest`（Clash / Mihomo、sing-box、Surge），自动选择延迟最低的中转入口而无需手动切换（[#32](https://github.com/kure29/flyx/pull/32)）。见 [分流规则与链式代理](./guide/subscription-rules.md#链式代理)。
+- **节点流量统计异常峰值修复**：后端与节点 Agent 协同处理网卡计数器归零、瞬时采集失败或重启跳变等边界情况，防止统计出不存在的流量暴增峰值（[#35](https://github.com/kure29/flyx/issues/35)、[#36](https://github.com/kure29/flyx/pull/36)）。
+- **TCP 调优脚本（tcpfit）修复**：修复节点 Agent 的 `tcpfit` 桥接脚本中 `iface` 变量遮蔽导致网卡识别与出向整形校验失败的问题（[#34](https://github.com/kure29/flyx/issues/34)、[#36](https://github.com/kure29/flyx/pull/36)）。
+- **界面交互与移动端布局修复**：提高下拉菜单弹层层级，修复服务器卡片遮挡下拉菜单的问题（[#26](https://github.com/kure29/flyx/issues/26)）；重构窄屏/手机版工具栏排布与样式，修复节点页、服务器页等分类筛选与「新建服务器 / 新建入站」按钮错行不对齐的问题（[#37](https://github.com/kure29/flyx/pull/37)）。
+- **升级**：升级面板即可使用多入口 DNS 自动切换、链式代理中转自动测速、后端流量峰值防护与界面修复；**如需获得节点侧流量采集容错与 TCP 调优脚本修复，请同步升级节点 Agent**（未升级的旧版 Agent 仍可正常运行）。
+
 ## 3.11.1
 
 2026-11-30
