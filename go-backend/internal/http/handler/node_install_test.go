@@ -89,7 +89,7 @@ func TestDockerInstallCommand(t *testing.T) {
 		{name: "fresh", wantName: "flyx-agent", wantMount: "/etc/flyx-agent:/etc/flyx-agent", wantImage: "flyx-agent"},
 		// Images from while the repository was under seren233 are ours too.
 		{name: "legacy", existing: "flux_agent", mount: "/srv/old agent", wantName: "flux_agent", wantMount: "/srv/old agent:/etc/flux_agent", wantImage: "flyx-agent"},
-		{name: "legacy-current-owner", existing: "flux_agent=ghcr.io/kure29/flux-agent:3.9.0", mount: "/srv/old agent", wantName: "flux_agent", wantMount: "/srv/old agent:/etc/flux_agent", wantImage: "flyx-agent"},
+		{name: "legacy-current-owner", existing: "flux_agent=ghcr.io/jvzx94168/flux-agent:3.9.0", mount: "/srv/old agent", wantName: "flux_agent", wantMount: "/srv/old agent:/etc/flux_agent", wantImage: "flyx-agent"},
 		// flux-panel / FLVX agents share the container name; they are left alone.
 		{name: "foreign-legacy", existing: "flux_agent=ghcr.io/sagit-chu/flux-agent:2.0", mount: "/etc/flux_agent", wantName: "flyx-agent", wantMount: "/etc/flyx-agent:/etc/flyx-agent", wantImage: "flyx-agent"},
 		{name: "foreign-legacy-and-current", existing: "flyx-agent,flux_agent=ghcr.io/sagit-chu/flux-agent:2.0", mount: "agent-volume", wantName: "flyx-agent", wantMount: "agent-volume:/etc/flyx-agent", wantImage: "flyx-agent"},
@@ -162,7 +162,7 @@ elif args[0]=="pull":
 			if tc.fail {
 				return
 			}
-			for _, want := range []string{tc.wantName, tc.wantMount, "FLYX_AGENT_SECRET=" + secret, "FLUX_AGENT_SECRET=" + secret, "ghcr.io/kure29/" + tc.wantImage + ":3.4.0"} {
+			for _, want := range []string{tc.wantName, tc.wantMount, "FLYX_AGENT_SECRET=" + secret, "FLUX_AGENT_SECRET=" + secret, "ghcr.io/jvzx94168/" + tc.wantImage + ":3.4.0"} {
 				if !slices.Contains(run, want) {
 					t.Fatalf("missing argument %q in %q", want, run)
 				}
@@ -194,7 +194,7 @@ func TestDockerComposeInstallCommand(t *testing.T) {
 		"mkdir -p /opt/docker/flyx-agent",
 		"(umask 077 && cat > /opt/docker/flyx-agent/docker-compose.yaml) <<'EOF'",
 		"/opt/docker/flyx-agent/docker-compose.yaml",
-		"image: ghcr.io/kure29/flyx-agent:3.4.0",
+		"image: ghcr.io/jvzx94168/flyx-agent:3.4.0",
 		"container_name: flyx-agent",
 		"restart: unless-stopped",
 		"network_mode: host",
@@ -206,7 +206,7 @@ func TestDockerComposeInstallCommand(t *testing.T) {
 		`FLYX_AGENT_SECRET: "s3cret"`,
 		`FLUX_AGENT_SECRET: "s3cret"`,
 		"chmod 600 /opt/docker/flyx-agent/docker-compose.yaml",
-		`case "$(docker inspect -f '{{.Config.Image}}' flux_agent 2>/dev/null || true)" in ghcr.io/kure29/*|ghcr.io/seren233/*)`,
+		`case "$(docker inspect -f '{{.Config.Image}}' flux_agent 2>/dev/null || true)" in ghcr.io/jvzx94168/*|ghcr.io/seren233/*)`,
 		"检测到旧版 flux_agent 容器",
 		"if docker container inspect flyx-agent >/dev/null 2>&1; then",
 		"docker rm -f flyx-agent >/dev/null",
@@ -223,7 +223,7 @@ func TestDockerComposeInstallCommand(t *testing.T) {
 		"/opt/docker/docker-compose.yaml",
 		"container_name: flux_agent",
 		"/etc/flux_agent:/etc/flux_agent",
-		"image: ghcr.io/kure29/flux-agent:3.4.0",
+		"image: ghcr.io/jvzx94168/flux-agent:3.4.0",
 	} {
 		if strings.Contains(cmd, unwanted) {
 			t.Errorf("unexpected %q in %s", unwanted, cmd)
